@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SceneForge — Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1c1c28; }
+  h1 { font-size: 28px; } h2 { font-size: 19px; margin-top: 32px; }
+  .muted { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>SceneForge — Privacy Policy</h1>
+<p class="muted">Last updated: December 7, 2026</p>
+
+<p>SceneForge is a browser extension that lets you build node-based workflows on a visual canvas to generate and assemble AI images, videos, voice-overs and music using your own AI accounts and API keys. This policy explains what data the extension handles and where that data goes.</p>
+
+<h2>1. The short version</h2>
+<p>SceneForge has no servers of its own. The developer does not collect, receive, store, sell or share any of your data. Everything you create with SceneForge stays in your browser, on your machine, unless you explicitly send it to a third-party AI service that you chose and authenticated yourself.</p>
+
+<h2>2. Data stored locally in your browser</h2>
+<p>The extension stores the following data locally, using your browser's extension storage (chrome.storage.local) and IndexedDB:</p>
+<ul>
+  <li>Your projects, canvas nodes, connections, templates and job history</li>
+  <li>Media you generate or import (images, video and audio clips)</li>
+  <li>Your settings</li>
+  <li>API keys you choose to enter (for example ElevenLabs, OpenAI or Google AI)</li>
+</ul>
+<p>This data never leaves your browser except as described in section 3. You can delete it at any time by clearing the extension's data or uninstalling the extension.</p>
+
+<h2>3. Third-party services you connect</h2>
+<p>When you run a node, the extension sends the content required for that task (for example a prompt, or a reference image) to the service you configured for that node:</p>
+<ul>
+  <li><strong>Muse (Meta)</strong> — if you use the built-in assistant engine, requests are passed to your own logged-in Muse session in your browser. That content is processed by Meta under Meta's own terms and privacy policy.</li>
+  <li><strong>ElevenLabs, OpenAI, Google AI</strong> — if you enter your own API key, requests go directly from your browser to that provider's API, authenticated with your key, and are processed under that provider's terms and privacy policy.</li>
+</ul>
+<p>The extension does not route these requests through any intermediary server, and the developer cannot see them.</p>
+
+<h2>4. What the extension does NOT do</h2>
+<ul>
+  <li>No analytics, tracking, telemetry or advertising</li>
+  <li>No collection of browsing history or activity outside the services listed above</li>
+  <li>No sale or transfer of user data to third parties</li>
+  <li>No use of user data for creditworthiness or lending purposes</li>
+</ul>
+
+<h2>5. Permissions</h2>
+<p>The extension requests browser permissions (storage, tabs, scripting, webNavigation, declarativeNetRequest and limited host permissions) solely to operate the canvas, communicate with your own Muse session, and call the APIs you configured. Each permission is justified in detail in the Chrome Web Store listing.</p>
+
+<h2>6. Changes to this policy</h2>
+<p>If this policy changes, the updated version will be published at this address with a new "Last updated" date.</p>
+
+<h2>7. Contact</h2>
+<p>Questions about this policy: <strong>bentran.net@gmail.com</strong></p>
+</body>
+</html>
