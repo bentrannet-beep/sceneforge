@@ -325,6 +325,50 @@ async function handleDeactivate(request, env) {
 }
 
 // ============================================================================
+// POST /v1/bridge-pack — cấp gói cấu hình cầu nối (các selector nhận diện
+// trang Muse cho muse-bridge.js) cho extension đã kích hoạt khoá.
+// Gói lưu trong KV ở khoá "config:bridge-pack" (chuỗi JSON, trả nguyên
+// văn). Chỉ cấp khi: key tồn tại, status "active", chưa hết hạn, và
+// instance_id nằm trong danh sách thiết bị đã kích hoạt của key đó.
+// ============================================================================
+
+async function handleBridgePack(request, env) {
+  const body = await readBody(request);
+  const licenseKey = String(body.license_key || "").trim();
+  const instanceId = String(body.instance_id || "").trim();
+
+  if (!licenseKey || !instanceId) {
+    return jsonResponse({ error: "Thiếu mã bản quyền hoặc mã thiết bị (instance_id)." }, 400);
+  }
+
+  const record = await getKeyRecord(env, licenseKey);
+  if (!record) {
+    return jsonResponse({ error: "Mã bản quyền không tồn tại." }, 404);
+  }
+  if (record.status !== "active") {
+    return jsonResponse({ error: "Mã bản quyền đã bị vô hiệu hoá." }, 403);
+  }
+  if (isExpired(record)) {
+    return jsonResponse({ error: "Mã bản quyền đã hết hạn sử dụng." }, 403);
+  }
+  const instance = Array.isArray(record.instances)
+    ? record.instances.find((i) => i.id === instanceId) || null
+    : null;
+  if (!instance) {
+    return jsonResponse({ error: "Thiết bị này chưa được kích hoạt bằng mã bản quyền." }, 403);
+  }
+
+  const raw = await env.LICENSE_KEYS.get("config:bridge-pack");
+  if (!raw) {
+    return jsonResponse({ error: "Máy chủ chưa có gói cấu hình cầu nối." }, 404);
+  }
+  return new Response(raw, {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+// ============================================================================
 // POST /webhooks/payos — PayOS báo thanh toán thành công → sinh license key
 // ----------------------------------------------------------------------------
 // TODO (QUAN TRỌNG — phải kiểm chứng lại khi tích hợp thật):
@@ -557,6 +601,7 @@ export default {
       }
       if (method === "POST" && path === "/v1/licenses/activate") return await handleActivate(request, env);
       if (method === "POST" && path === "/v1/licenses/validate") return await handleValidate(request, env);
+      if (method === "POST" && path === "/v1/bridge-pack") return await handleBridgePack(request, env);
       if (method === "POST" && path === "/v1/licenses/deactivate") return await handleDeactivate(request, env);
       if (method === "POST" && path === "/webhooks/payos") return await handlePayosWebhook(request, env);
       if (method === "GET" && path === "/key-for-order") return await handleKeyForOrder(request, env);
